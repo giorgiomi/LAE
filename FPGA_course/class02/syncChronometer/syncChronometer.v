@@ -2,13 +2,16 @@
 `define	halfPeriod_100_Hz 30'd625000
 `define lim 8'd10
 
-module syncChronometer(CLK_125M, SW, LED);
+module syncChronometer(CLK_125M, SW, LED, BUT);
 
 input CLK_125M;
 input SW;
+input BUT;
 output [7:0] LED;
 
-wire [7:0] wb_word1, wb_word2;
+reg button_old;
+
+wire [7:0] wb_word1, wb_word2, wb_multiplexer;
 
 wire w_clock;
 wire w_carry1, w_carry2, w_carry3;
@@ -55,6 +58,13 @@ Module_Multiplexer multiplexer (
 	.switch(SW),
 	.in1(wb_word1),
 	.in2(wb_word2),
+	.out(wb_multiplexer)
+);
+
+Module_Stop stop(
+	.clk_in(CLK_125M),
+	.button(BUT),
+	.in(wb_multiplexer),
 	.out(LED)
 );
 
