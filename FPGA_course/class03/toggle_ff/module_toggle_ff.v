@@ -1,24 +1,26 @@
-module Module_ToggleFF (qzt_clk, clk_count, button, out);
+module Module_ToggleFF (qzt_clk, button, out);
 
 input qzt_clk;
-input clk_count;
 input button;
 
-reg clk_count_old;
-
 reg button_old;
-reg [7:0] count;
+reg [27:0] count;
 reg startCount;
 
 output reg out;
 
 always @(posedge qzt_clk) begin
     if (!button_old && button) begin
-        out <= ~out;
-        startCount <= 1;
+        if (startCount) begin
+            count <= 0; // this should prolong the duration
+        end
+        else begin
+            out <= ~out;
+            startCount <= 1;
+        end
     end
-    if (startCount && (!clk_count_old && clk_count)) begin
-        if (count >= 'd99) begin
+    if (startCount) begin
+        if (count >= 'd125000000 - 1) begin
             count <= 0;
             startCount <= 0;
             out <= ~out;
@@ -26,7 +28,6 @@ always @(posedge qzt_clk) begin
         else
             count <= count + 1;
     end
-    clk_count_old <= clk_count;
     button_old <= button;
 end
 
