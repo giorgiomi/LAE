@@ -3,3 +3,4 @@
 *.jou
 *.bit
 *.DS_Store
+**/build/**
