@@ -1,5 +1,3 @@
-//TEST BEFORE COMMITTING
-
 module Module_ToggleFF (qzt_clk, button, out);
 
 input qzt_clk;
