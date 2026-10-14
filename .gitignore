@@ -4,3 +4,5 @@
 *.bit
 *.DS_Store
 **/build/**
+*._compiler.config
+._.gitignore
