@@ -1,4 +1,5 @@
 `define	halfPeriod_100_Hz 30'd625000
+`define	halfPeriod_1_kHz 30'd62500
 `define lim 8'd10
 
 module startStopLapResetChrono_OLED	(	CLK_125M,
@@ -37,6 +38,9 @@ wire		w_startStop;
 wire		w_lapFlag;
 wire		w_reset;
 
+wire w_monostable_SS, w_monostable_LR;
+wire w_clk_1kHz;
+
 wire [2:0] wb_state;
 
 assign w_lapFlag = (wb_state == 3'd3 || wb_state == 3'd4)? 1 : 0; // LAP wb_state
@@ -72,16 +76,22 @@ Driver_OLED driver_OLED_instance (
 );
 
 // INPUTS
-Module_Monostable monostable_SS(
+Module_FrequencyDivider clock_1kHz(
 	.clk_in(CLK_125M),
-	.N(28'd12500000), // 100 ms
+	.half_period(`halfPeriod_1_kHz),
+	.clk_out(w_clk_1kHz)
+);
+
+Module_Monostable monostable_SS(
+	.clk_in(w_clk_1kHz),
+	.N(3'd5), 
 	.monostable_input(PUSH_BTN_SS),
 	.monostable_output(w_monostable_SS)
 );
 
 Module_Monostable monostable_LR(
-	.clk_in(CLK_125M),
-	.N(28'd12500000),
+	.clk_in(w_clk_1kHz),
+	.N(3'd5), 
 	.monostable_input(PUSH_BTN_LR),
 	.monostable_output(w_monostable_LR)
 );
