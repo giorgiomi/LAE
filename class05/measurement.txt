@@ -1,0 +1,17 @@
+Nyquist frequency ADC1 switch down = 9999.58(1) Hz
+Nyquist frequency ADC2 switch down = 9999.58(1) Hz
+
+Nyquist frequency ADC1 switch up = 1233.95(1) Hz
+Nyquist frequency ADC2 switch up = 1233.95(1) Hz 
+
+Delay channel 1 switch down = 8.0(1) us
+Delay channel 2 switch down = 13.6(1) us
+
+Delay channel 1 switch up = 21(1) us
+Delay channel 2 switch up = 57(1) us
+
+Gain channel 1 switch up = 0.997(1)
+Gain channel 2 switch up = 0.983(3)
+
+Gain channel 1 switch down = 1.000(1)
+Gain channel 2 switch down = 0.987(3)
