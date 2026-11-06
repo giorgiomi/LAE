@@ -63,7 +63,14 @@ Driver_ADC driver_ADC_instance (
 // 	.sampleFlag(w_sampling_trigger)
 // );
 
-Module_Differentiator differentiator(
+// Module_Differentiator differentiator(
+// 	.clk_in(CLK_125M),
+// 	.x(wb_V1),
+// 	.y(wb_V1_delayed),
+// 	.sampleFlag(w_sampling_trigger)
+// );
+
+Module_DifferentiatorImproved differentiator_imp(
 	.clk_in(CLK_125M),
 	.x(wb_V1),
 	.y(wb_V1_delayed),
