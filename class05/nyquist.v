@@ -1,5 +1,5 @@
 module nyquist	(	CLK_125M,
-			SW,
+			SW, SW_DIFF,
 			ADC_SDA1,ADC_SDA2,
 
 			ADC_CSEL,ADC_SCLK,
@@ -7,6 +7,7 @@ module nyquist	(	CLK_125M,
 
 input		CLK_125M;
 input		SW;
+input 		SW_DIFF;
 input		ADC_SDA1;
 input		ADC_SDA2;
 
@@ -21,7 +22,11 @@ wire w_sampling_trigger;
 wire w_data_ready;
 wire w_busy;
 wire signed [11:0]	wb_V1;
-wire signed [11:0]	wb_V1_delayed;
+wire signed [11:0]	wb_DAC;
+wire signed [11:0]	wb_V1_diff;
+wire signed [11:0]	wb_V1_diff_imp;
+
+assign wb_DAC = (SW_DIFF)? wb_V1_diff_imp : wb_V1_diff; // choice between std differentiator and improved one
 
 Module_Counter_32_bit	sampling_trigger_generator	(	
 				.clk_in(CLK_125M),
@@ -33,7 +38,7 @@ Module_Counter_32_bit	sampling_trigger_generator	(
 Driver_DAC driver_DAC_instance (
 	.gclk(CLK_125M),
 	.data_ch_1(wb_V1),
-	.data_ch_2(wb_V1_delayed),
+	.data_ch_2(wb_DAC),
 	.mode_ch_1({2'b00}),
 	.mode_ch_2({2'b00}),
 	.start_write(w_data_ready),
@@ -63,17 +68,17 @@ Driver_ADC driver_ADC_instance (
 // 	.sampleFlag(w_sampling_trigger)
 // );
 
-// Module_Differentiator differentiator(
-// 	.clk_in(CLK_125M),
-// 	.x(wb_V1),
-// 	.y(wb_V1_delayed),
-// 	.sampleFlag(w_sampling_trigger)
-// );
+Module_Differentiator differentiator(
+	.clk_in(CLK_125M),
+	.x(wb_V1),
+	.y(wb_V1_diff),
+	.sampleFlag(w_sampling_trigger)
+);
 
 Module_DifferentiatorImproved differentiator_imp(
 	.clk_in(CLK_125M),
 	.x(wb_V1),
-	.y(wb_V1_delayed),
+	.y(wb_V1_diff_imp),
 	.sampleFlag(w_sampling_trigger)
 );
 
