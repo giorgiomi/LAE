@@ -1,4 +1,4 @@
-module noisegen(
+module shiftreg(
     input CLK_125M,
     input SW,
     input PUSHBUTTON,
