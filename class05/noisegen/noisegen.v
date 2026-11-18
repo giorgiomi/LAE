@@ -2,7 +2,7 @@ module noisegen(
     input CLK_125M,
     // input SW,
     // input PUSHBUTTON,
-    // output [7:0] LED,
+    output [7:0] LED,
     input		ADC_SDA1,
     input		ADC_SDA2,
     output ADC_CSEL,
@@ -17,6 +17,8 @@ wire w_clk_10_kHz;
 wire [11:0] wb_rnd;
 
 wire w_data_ready, w_busy;
+
+assign LED[0] = wb_rnd[0];
 
 Module_FrequencyDivider clk_10_kHz (
     .clk_in(CLK_125M),
