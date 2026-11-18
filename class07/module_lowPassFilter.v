@@ -1,18 +1,13 @@
-module Module_LowPassFilter	(	qzt_clk,
-					clk_in,
-					k,
-					Vin,
+module Module_LowPassFilter	(	
+	input 						qzt_clk,
+	input 						clk_in,
+	input 				[3:0] 	k,
+	input signed 		[19:0] 	Vin,
 
-					Vout);
+	output reg signed	[19:0]	Vout
+);
 
-input					qzt_clk;
-input					clk_in;
-input			[3:0]	k;
-input signed	[23:0]	Vin;
-
-output reg signed	[23:0]	Vout;
-
-reg	signed 		[23:0]	Vout_old;
+//reg	signed 		[19:0]	Vout_old;
 reg		clk_in_old;
 
 

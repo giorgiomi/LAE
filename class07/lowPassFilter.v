@@ -17,9 +17,9 @@ output 		DAC_SDA2;
 output 		DAC_CSEL;
 output 		DAC_SCLK;
 
-wire signed [11:0]	wb_V1;
-wire signed [11:0]	wb_V2;
-wire signed [19:0]	wb_V1_filtered;
+wire [11:0]	wb_V1;
+wire [11:0]	wb_V2;
+wire [19:0]	wb_V1_filtered;
 
 wire 		w_sampling_trigger;
 wire 		w_data_ready;
@@ -56,7 +56,7 @@ Module_LowPassFilter	LPF	(
 				.qzt_clk(CLK_125M),
 				.clk_in(w_data_ready),
 				.k(SW),
-				.Vin(wb_V1),
+				.Vin({wb_V1[11:0], 8'd0}),
 
 				.Vout(wb_V1_filtered));
 
